@@ -1,0 +1,77 @@
+<svg width="1200" height="380" viewBox="0 0 1200 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="380" rx="16" fill="#FFFFFF"/>
+  <rect x="1" y="1" width="1198" height="378" rx="15" stroke="#D0D7DE" stroke-width="2"/>
+
+  <!-- Subtle grid dots -->
+  <defs>
+    <pattern id="dots-light" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#EAEEF2"/>
+    </pattern>
+  </defs>
+  <rect x="2" y="2" width="1196" height="376" rx="14" fill="url(#dots-light)"/>
+
+  <!-- Header -->
+  <text x="56" y="74" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="42" font-weight="800" fill="#1F2328" letter-spacing="-0.02em">ave_humanizer</text>
+  <rect x="358" y="45" width="128" height="30" rx="15" fill="#DDF4FF" stroke="#54AEFF"/>
+  <text x="422" y="65" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#0969DA">EN → DE / FR</text>
+
+  <text x="56" y="110" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="19" fill="#57606A">Гуманизация, локализация и детерминированный аудит статей без потери фактов</text>
+
+  <!-- 4-step pipeline cards -->
+  <!-- Step 1 -->
+  <rect x="56" y="144" width="242" height="122" rx="12" fill="#F6F8FA" stroke="#D0D7DE"/>
+  <rect x="72" y="160" width="68" height="22" rx="6" fill="#EAEEF2"/>
+  <text x="106" y="175" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#57606A">INPUT</text>
+  <text x="72" y="208" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="700" fill="#1F2328">Черновик / URL</text>
+  <text x="72" y="232" font-family="ui-monospace, monospace" font-size="13" fill="#57606A">input/*.md</text>
+  <text x="72" y="250" font-family="ui-monospace, monospace" font-size="13" fill="#57606A">ave_web/blog/*.md</text>
+
+  <!-- Arrow 1 -->
+  <path d="M306 205 L330 205" stroke="#0969DA" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M324 199 L332 205 L324 211" stroke="#0969DA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 2 -->
+  <rect x="338" y="144" width="242" height="122" rx="12" fill="#F6F8FA" stroke="#54AEFF"/>
+  <rect x="354" y="160" width="96" height="22" rx="6" fill="#DDF4FF"/>
+  <text x="402" y="175" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#0969DA">EN PASS</text>
+  <text x="354" y="208" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="700" fill="#1F2328">Гуманизация EN</text>
+  <text x="354" y="232" font-family="ui-monospace, monospace" font-size="13" fill="#57606A">proza (~32) | biztext (~45)</text>
+  <text x="354" y="250" font-family="ui-monospace, monospace" font-size="13" fill="#1A7F37">✓ --check-facts</text>
+
+  <!-- Arrow 2 -->
+  <path d="M588 205 L612 205" stroke="#0969DA" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M606 199 L614 205 L606 211" stroke="#0969DA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 3 -->
+  <rect x="620" y="144" width="242" height="122" rx="12" fill="#F6F8FA" stroke="#4AC26B"/>
+  <rect x="636" y="160" width="104" height="22" rx="6" fill="#DAFBE1"/>
+  <text x="688" y="175" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#1A7F37">DE / FR PASS</text>
+  <text x="636" y="208" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="700" fill="#1F2328">Перевод и аудит</text>
+  <text x="636" y="232" font-family="ui-monospace, monospace" font-size="13" fill="#57606A">humanizer_audit.py</text>
+  <text x="636" y="250" font-family="ui-monospace, monospace" font-size="13" fill="#1A7F37">✓ Vorfeld &amp; Claim-Lock</text>
+
+  <!-- Arrow 3 -->
+  <path d="M870 205 L894 205" stroke="#0969DA" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M888 199 L896 205 L888 211" stroke="#0969DA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 4 -->
+  <rect x="902" y="144" width="242" height="122" rx="12" fill="#F6F8FA" stroke="#C297FF"/>
+  <rect x="918" y="160" width="76" height="22" rx="6" fill="#FBEFFF"/>
+  <text x="956" y="175" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#8250DF">PASS 5</text>
+  <text x="918" y="208" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="700" fill="#1F2328">Графика 1:1</text>
+  <text x="918" y="232" font-family="ui-monospace, monospace" font-size="13" fill="#57606A">AVIF · WEBP · PNG · SVG</text>
+  <text x="918" y="250" font-family="ui-monospace, monospace" font-size="13" fill="#8250DF">✓ 85–110% + Visual QA</text>
+
+  <!-- Bottom command & chips -->
+  <rect x="56" y="294" width="430" height="44" rx="10" fill="#F6F8FA" stroke="#D0D7DE"/>
+  <text x="76" y="321" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#0969DA">$ .\setup-global-skills.ps1</text>
+
+  <rect x="516" y="298" width="176" height="36" rx="18" fill="#F6F8FA" stroke="#D0D7DE"/>
+  <text x="604" y="321" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#24292F">Claim-Lock на числа и URL</text>
+
+  <rect x="708" y="298" width="204" height="36" rx="18" fill="#F6F8FA" stroke="#D0D7DE"/>
+  <text x="810" y="321" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#24292F">Ноль длинных тире (—)</text>
+
+  <rect x="928" y="298" width="216" height="36" rx="18" fill="#F6F8FA" stroke="#D0D7DE"/>
+  <text x="1036" y="321" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#24292F">Глобально в 7 скиллах</text>
+</svg>

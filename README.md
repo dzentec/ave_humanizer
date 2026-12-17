@@ -1,75 +1,150 @@
-# ave_humanizer
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dzentec/ave_humanizer/main/.github/assets/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dzentec/ave_humanizer/main/.github/assets/hero-light.svg">
+  <img alt="ave_humanizer: гуманизация, локализация EN → DE / FR и детерминированный аудит статей без потери фактов" src="https://raw.githubusercontent.com/dzentec/ave_humanizer/main/.github/assets/hero-light.svg" width="100%">
+</picture>
 
-Пайплайн гуманизации и локализации технических и B2B-статей (`EN → DE / FR`) под голос бренда **avesom web** (`web.avesom.com`), с детерминированными проверками фактов и качества текста, интеграцией с Astro-сайтом и локализацией графики.
+<p align="center">
+  <img src="https://img.shields.io/badge/languages-EN%20%C2%B7%20DE%20%C2%B7%20FR-0969DA?style=flat-square" alt="Languages EN DE FR">
+  <img src="https://img.shields.io/badge/presets-proza%20%7C%20biztext-1A7F37?style=flat-square" alt="Presets proza and biztext">
+  <img src="https://img.shields.io/badge/skills-7%20global-7C3AED?style=flat-square" alt="7 Global Skills">
+  <img src="https://img.shields.io/badge/media-AVIF%20%C2%B7%20WEBP%20%C2%B7%20PNG%20%C2%B7%20SVG-D97706?style=flat-square" alt="Media formats">
+  <img src="https://img.shields.io/badge/runtime-Node.js%20%2B%20Python%203.10%2B-24292F?style=flat-square" alt="Node.js and Python 3.10+">
+</p>
 
-## Возможности
+<p align="center"><b>Гуманизация, локализация (EN → DE / FR) и детерминированный аудит технических и B2B-статей под голос бренда avesom web.</b></p>
 
-- **Гуманизация английских черновиков** (`output/<name>.en.md`) в двух структурных пресетах:
-  - `proza` / `tight` (~32 AI-профиль) — плотная асимметричная проза для блога и SEO-статей без шаблонных списков.
-  - `biztext` / `scannable` (~42–45) — структурированные рассылки и B2B-гайды с чистыми буллетами (без `**Bold Label:**` и `Key takeaways:`).
-- **Перевод и анти-ИИ полировка на немецкий (`DE`) и французский (`FR`)** с сохранением фактов, цифр, кода, таблиц и точных URL/UTM-параметров (**Claim-Lock**).
-- **Детерминированные проверки:**
-  - EN: CLI `Aboudjem/humanizer-skill` (`compare --check-facts`).
-  - DE: `humanizer_audit.py` из `humanizer-de` (проверка Vorfeld / `subject_initial_ratio`, ритма, немецких ИИ-клише, регистра `Sie`/`du`, кавычек `„…“`).
-  - FR: правила `humanizer-fr` (типографика `« … »`, анти-кальки, регистр `vous`).
-- **Локализация графики (Pass 5):**
-  - Поддержка растровых форматов (`avif`, `webp`, `png`, `jpg`) с **строгим сохранением формата оригинала** (для `<picture>` в Astro-статьях приоритет отдаётся `<source type="image/avif">`), а также SVG/Mermaid и `{TABLE_IMAGE_PROMPT: ...}`.
-  - Бюджет длины подписей **85–110%** от английского оригинала и обязательный Visual QA.
-- **Глобальная установка скиллов:** 7 скиллов из `.agents/skills/` регистрируются глобально через NTFS-junction в `~/.gemini/config/skills/` и работают из любого другого проекта (например, из `ave_web`), автоматически подтягивая движок из `<ENGINE_ROOT>`.
+Пайплайн убирает ИИ-штампы, проверяет сохранность всех чисел и ссылок через CLI, переводит текст на немецкий и французский с проверкой ритма и локализует графику 1:1 в формате оригинала.
+
+| Claim-Lock на факты и URL | Два пресета под формат | Локализация графики 1:1 |
+|:--|:--|:--|
+| Каждое число, сумма, дата, код, таблица и UTM-ссылка проверяются автоматически через `--check-facts`. | `proza` (~32) для блога и SEO без шаблонных списков; `biztext` (~42–45) для гайдов с чистыми буллетами. | `AVIF`, `WEBP`, `PNG`, `SVG`: сохраняет формат оригинала, держит длину подписей в `85–110%` и делает Visual QA. |
+
+<p align="center">
+  <a href="#быстрый-старт">Быстрый старт</a> ·
+  <a href="#что-на-выходе">Что на выходе</a> ·
+  <a href="#скиллы-и-пресеты">Скиллы и пресеты</a> ·
+  <a href="#детерминированные-проверки">Проверки</a> ·
+  <a href="#интеграция-с-ave_web-и-графика">ave_web и графика</a> ·
+  <a href="#структура-репозитория">Структура</a>
+</p>
 
 ---
 
 ## Быстрый старт
 
-### 1. Клонирование с сабмодулями
-
 ```bash
 git clone --recursive https://github.com/dzentec/ave_humanizer.git
 cd ave_humanizer
-```
-
-Если репозиторий уже склонирован без `--recursive`:
-
-```bash
-git submodule update --init --recursive
-```
-
-### 2. Зависимости
-
-- **Node.js** — для запуска EN-чекера `repos/humanizer-skill/cli/index.js`
-- **Python 3.10+** — для `repos/humanizer-de/scripts/humanizer_audit.py`, парсинга HTML (`beautifulsoup4`) и конвертации изображений (`Pillow` 12+ с поддержкой `AVIF` и `WEBP`)
-
-```bash
 pip install pillow beautifulsoup4
 ```
 
-### 3. Регистрация глобальных скиллов (Windows / Antigravity)
+Регистрация 7 глобальных скиллов для Antigravity (Windows NTFS-junction в `~/.gemini/config/skills/`):
 
 ```powershell
 .\setup-global-skills.ps1
 ```
 
-Скрипт создаёт NTFS-junction ссылки в `C:\Users\User\.gemini\config\skills\` на все 7 пользовательских скиллов из `.agents\skills\`. Чтобы дополнительно удалить устаревший глобальный скилл `humanizer`, передайте `-RemoveOldHumanizer`:
+После этого скиллы можно вызывать из любого проекта (включая `D:\Tasks\My\Avesom\ave_web\`) — они автоматически находят движок в `<ENGINE_ROOT>`.
+
+<details>
+<summary>Если репозиторий уже клонирован без <code>--recursive</code> или нужно удалить старый скилл <code>humanizer</code></summary>
+
+```bash
+git submodule update --init --recursive
+```
 
 ```powershell
 .\setup-global-skills.ps1 -RemoveOldHumanizer
 ```
 
+</details>
+
 ---
 
-## Скиллы и команды
+## Что на выходе
 
-| Скилл | Назначение | Пресет | Выход по умолчанию |
+Пример реального прогона `humanizer_audit.py` после локализации статьи в пресете `biztext`:
+
+```json
+{
+  "file": "output/art_22_161226_1000.de.md",
+  "mode": "locker",
+  "ok": true,
+  "summary": {
+    "rhythm": {
+      "sentence_count": 113,
+      "mean_sentence_length": 18.177,
+      "stddev_mean_ratio": 0.509,
+      "subject_initial_ratio": 0.832,
+      "heading_count": 17
+    },
+    "preflight": { "risk": "low", "score": 0, "drivers": [] },
+    "counts": { "unicode": 0, "rhythm": 0, "german_pattern": 0, "register": 0 }
+  },
+  "findings": []
+}
+```
+
+---
+
+## Скиллы и пресеты
+
+<p>
+  <a href="#скиллы-и-пресеты"><img src="https://img.shields.io/badge/article--translate-Full%20Pipeline-0969DA?style=flat-square" height="22" alt="article-translate"></a>
+  <a href="#скиллы-и-пресеты"><img src="https://img.shields.io/badge/humanizer--en--proza-tight%20~32-1A7F37?style=flat-square" height="22" alt="humanizer-en-proza"></a>
+  <a href="#скиллы-и-пресеты"><img src="https://img.shields.io/badge/humanizer--en--biztext-scannable%20~45-1A7F37?style=flat-square" height="22" alt="humanizer-en-biztext"></a>
+  <a href="#скиллы-и-пресеты"><img src="https://img.shields.io/badge/humanizer--en2de-DE%20%2B%20Audit-D97706?style=flat-square" height="22" alt="humanizer-en2de"></a>
+  <a href="#скиллы-и-пресеты"><img src="https://img.shields.io/badge/humanizer--en2fr-FR%20%2B%20Typo-7C3AED?style=flat-square" height="22" alt="humanizer-en2fr"></a>
+</p>
+
+| Команда | Когда применять | Пресет / Движок | Куда пишет по умолчанию |
 |---|---|---|---|
-| `humanizer-en-proza` | Гуманизация EN-черновика для блога / SEO | `tight` | `output/<name>.en.md` |
-| `humanizer-en-biztext` | Гуманизация EN-черновика для рассылки / гайда | `scannable` | `output/<name>.en.md` |
-| `humanizer-en2de-proza` | Перевод EN → DE и аудит (`proza`) | `tight` + `humanizer-de` | `output/<name>.de.md` |
-| `humanizer-en2de-biztext` | Перевод EN → DE и аудит (`biztext`) | `scannable` + `humanizer-de` | `output/<name>.de.md` |
-| `humanizer-en2fr-proza` | Перевод EN → FR и полировка (`proza`) | `tight` + `humanizer-fr` | `output/<name>.fr.md` |
-| `humanizer-en2fr-biztext` | Перевод EN → FR и полировка (`biztext`) | `scannable` + `humanizer-fr` | `output/<name>.fr.md` |
-| `article-translate` | Полный сквозной пайплайн `EN → EN → DE & FR` + графика | `tight` / `scannable` | `output/<name>.{en,de,fr}.md` |
+| `/humanizer-en-proza` | Сырой EN-черновик для блога или SEO-статьи | `tight` (~32) | `output/<name>.en.md` |
+| `/humanizer-en-biztext` | Сырой EN-черновик для рассылки или B2B-гайда | `scannable` (~42–45) | `output/<name>.en.md` |
+| `/humanizer-en2de-proza` | Перевод и полировка в DE (статья/блог) | `tight` + `humanizer_audit.py --mode sachlich` | `output/<name>.de.md` |
+| `/humanizer-en2de-biztext` | Перевод и полировка в DE (гайд/рассылка) | `scannable` + `humanizer_audit.py --mode locker` | `output/<name>.de.md` |
+| `/humanizer-en2fr-proza` | Перевод и полировка в FR (статья/блог) | `tight` + `humanizer-fr` | `output/<name>.fr.md` |
+| `/humanizer-en2fr-biztext` | Перевод и полировка в FR (гайд/рассылка) | `scannable` + `humanizer-fr` | `output/<name>.fr.md` |
+| `/article-translate` | Сквозной пайплайн `EN → EN → DE & FR` + графика | `--preset tight\|scannable` | `output/<name>.{en,de,fr}.md` |
 
-> Если источником выступает файл внутри `D:\Tasks\My\Avesom\ave_web\src\content\blog\<slug>.md`, переводы и локализованная графика записываются прямо в проект сайта (`<slug>-de.md`, `<slug>-fr.md` и `src/assets/blog/<slug>/`) с проверкой лимитов Zod-схемы `config.ts`.
+> Если вход — уже готовая EN-статья (`output/<name>.en.md` или опубликованная статья с URL / из `ave_web`), английский текст не переписывается повторно.
+
+---
+
+## Детерминированные проверки
+
+1. **English (`Aboudjem/humanizer-skill`):**
+
+```bash
+node repos/humanizer-skill/cli/index.js compare --before input/<name>.md --after output/<name>.en.md --check-facts
+```
+
+2. **Deutsch (`humanizer-de`):**
+
+```bash
+python repos/humanizer-de/scripts/humanizer_audit.py --file output/<name>.de.md --mode locker --format json --no-profile
+```
+
+3. **Français (`humanizer-fr`):** проверка калек (`adresser`, `supporter`, `digital`), конструкций `pas X mais Y`, регистра `vous` и типографики (`« … »`, пробелы перед `:`, `;`, `?`, `!`).
+
+---
+
+## `ave_web` и графика
+
+- **Режим Astro-сайта (`D:\Tasks\My\Avesom\ave_web\`):** если исходник находится в `src/content/blog/<slug>.md`, переводы пишутся рядом (`<slug>-de.md`, `<slug>-fr.md`), а графика — в `src/assets/blog/<slug>/`.
+- **Точный формат растра:** расширение на выходе всегда совпадает с исходником (`avif` → `avif`, `webp` → `webp`, `png` → `png`, `jpg` → `jpg`). Для `<picture>` на опубликованных страницах берётся `<source type="image/avif">`.
+- **Защита от наезда подписей:** переведённые подписи на баннерах и инфографиках укладываются в **85–110%** от длины английского текста, после чего каждый файл проходит Visual QA.
+
+<details>
+<summary>Лимиты Zod-схемы frontmatter для <code>ave_web/src/content/config.ts</code></summary>
+
+- `title` ≤ 120 символов, `seoTitle` ≤ 120 символов
+- `description` ≤ 300 символов, `seoDescription` ≤ 300 символов
+- `quickAnswer`: от 40 до 600 символов
+- `faq`: 3–4 вопроса (`question` 5–200 символов, `answer` 20–800 символов)
+
+</details>
 
 ---
 
@@ -77,41 +152,14 @@ pip install pillow beautifulsoup4
 
 ```text
 ave_humanizer/
-├── AGENT-GUIDE.md                # Архитектура, регламент и чеклист для ИИ-агента
+├── .github/assets/               # Адаптивные SVG-баннеры (hero-dark.svg / hero-light.svg)
+├── AGENT-GUIDE.md                # Регламент работы и чеклист для ИИ-агента
 ├── humanizer-context.md          # Контекст бренда, пресеты, бан-лист, voice sample
 ├── setup-global-skills.ps1       # Установка 7 скиллов в ~/.gemini/config/skills/
 ├── input/                        # Сырые входные черновики
-├── output/                       # Результаты обработки и локализованные ассеты
-│   └── assets/blog/<slug>/
+├── output/                       # Готовые переводы и локализованные ассеты
 ├── .agents/skills/               # 7 пользовательских скиллов (источник правды)
-│   ├── article-translate/
-│   ├── humanizer-en-biztext/
-│   ├── humanizer-en-proza/
-│   ├── humanizer-en2de-biztext/
-│   ├── humanizer-en2de-proza/
-│   ├── humanizer-en2fr-biztext/
-│   └── humanizer-en2fr-proza/
-└── repos/                        # Git-сабмодули базовых движков и линтеров
-    ├── humanizer-skill/          # Aboudjem/humanizer-skill
-    ├── humanizer/                # blader/humanizer
-    ├── humanizer-de/             # F-DK/humanizer-de
-    └── humanizer-fr/             # ferr079/humanizer-fr
+└── repos/                        # Git-сабмодули движков (humanizer, -de, -fr, -skill)
 ```
 
----
-
-## Ручной запуск проверок
-
-Проверка сохранности фактов для английской версии:
-
-```bash
-node repos/humanizer-skill/cli/index.js compare --before input/<name>.md --after output/<name>.en.md --check-facts
-```
-
-Аудит немецкой версии (`--mode locker` для `biztext`, `--mode sachlich` для `proza`):
-
-```bash
-python repos/humanizer-de/scripts/humanizer_audit.py --file output/<name>.de.md --mode locker --format json --no-profile
-```
-
-Подробная документация для ИИ-агента и правила качества описаны в [AGENT-GUIDE.md](AGENT-GUIDE.md) и [humanizer-context.md](humanizer-context.md).
+Полная спецификация правил и анти-ИИ инвариантов описана в [AGENT-GUIDE.md](AGENT-GUIDE.md) и [humanizer-context.md](humanizer-context.md).
