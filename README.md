@@ -91,7 +91,7 @@ git submodule update --init --recursive
 ## Скиллы и пресеты
 
 <p>
-  <a href="#скиллы-и-пресеты"><img src="https://img.shields.io/badge/article--translate-Full%20Pipeline-0969DA?style=flat-square" height="22" alt="article-translate"></a>
+  <a href="#скиллы-и-пресеты"><img src="https://img.shields.io/badge/humanizer--article-Full%20Pipeline-0969DA?style=flat-square" height="22" alt="humanizer-article"></a>
   <a href="#скиллы-и-пресеты"><img src="https://img.shields.io/badge/humanizer--en--proza-tight%20~32-1A7F37?style=flat-square" height="22" alt="humanizer-en-proza"></a>
   <a href="#скиллы-и-пресеты"><img src="https://img.shields.io/badge/humanizer--en--biztext-scannable%20~45-1A7F37?style=flat-square" height="22" alt="humanizer-en-biztext"></a>
   <a href="#скиллы-и-пресеты"><img src="https://img.shields.io/badge/humanizer--en2de-DE%20%2B%20Audit-D97706?style=flat-square" height="22" alt="humanizer-en2de"></a>
@@ -108,7 +108,7 @@ git submodule update --init --recursive
 | `/humanizer-en2fr-biztext` | Перевод и полировка в FR (гайд/рассылка) | `scannable` + `humanizer-fr` | `output/<name>.fr.md` |
 | `/humanizer-en2es-proza` | Перевод и полировка в ES (статья/блог) | `tight` + `humanizar-es/scripts/check.py` | `output/<name>.es.md` |
 | `/humanizer-en2es-biztext` | Перевод и полировка в ES (гайд/рассылка) | `scannable` + `humanizar-es/scripts/check.py` | `output/<name>.es.md` |
-| `/article-translate` | Сквозной пайплайн `EN → EN → DE & FR` + графика | `--preset tight\|scannable` | `output/<name>.{en,de,fr}.md` |
+| `/humanizer-article` | Сквозной пайплайн `EN → EN → DE / FR / ES` + графика (ключи `-de`, `-fr`, `-es`; без ключей — все 3) | `--preset tight\|scannable` | `output/<name>.{en,de,fr,es}.md` |
 
 > Если вход — уже готовая EN-статья (`output/<name>.en.md` или опубликованная статья с URL / из `ave_web`), английский текст не переписывается повторно.
 

@@ -33,7 +33,7 @@
 │   ├── <name>.fr.md
 │   └── assets/blog/<slug>/       # Локализованные картинки для не-ave_web материалов
 ├── .agents/skills/               # 7 пользовательских скиллов (источник правды)
-│   ├── article-translate/
+│   ├── humanizer-article/
 │   ├── humanizer-en-biztext/
 │   ├── humanizer-en-proza/
 │   ├── humanizer-en2de-biztext/
@@ -62,7 +62,7 @@
 | `humanizer-en2fr-biztext` | Перевод и полировка в FR в стиле `biztext` | `scannable` + `humanizer-fr` | `output/<name>.fr.md` |
 | `humanizer-en2es-proza` | Перевод и полировка в ES в стиле `proza` | `tight` + `humanizar-es/scripts/check.py` | `output/<name>.es.md` |
 | `humanizer-en2es-biztext` | Перевод и полировка в ES в стиле `biztext` (со структурированными списками) | `scannable` + `humanizar-es/scripts/check.py` | `output/<name>.es.md` |
-| `article-translate` | Полный сквозной пайплайн `EN → EN → DE & FR` (+ URL, + локализация графики) | `--preset tight` или `--preset scannable` | `output/<name>.{en,de,fr}.md` + `output/assets/` |
+| `humanizer-article` | Полный сквозной пайплайн `EN → EN → DE / FR / ES` с флагами `-de`, `-fr`, `-es` (+ URL, + графика) | `--preset tight\|scannable`, `-de -fr -es` | `output/<name>.{en,de,fr,es}.md` + `output/assets/` |
 
 ### Правило определения `<name>` и входа для переводческих скиллов
 1. Убери расширение файла и суффикс `.en`, если он есть (например, `temp.en.md` → `<name> = temp`).

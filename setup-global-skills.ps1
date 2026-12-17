@@ -5,7 +5,7 @@ param(
 
 $GlobalSkillsDir = Join-Path $env:USERPROFILE ".gemini\config\skills"
 $Skills = @(
-  "article-translate",
+  "humanizer-article",
   "humanizer-en-biztext",
   "humanizer-en-proza",
   "humanizer-en2de-biztext",
@@ -49,3 +49,12 @@ if ($RemoveOldHumanizer) {
 }
 
 Write-Host "`nDone! Global skills installed in $GlobalSkillsDir."
+
+# Clean up renamed legacy skill if present
+$legacyArticle = Join-Path $GlobalSkillsDir "article-translate"
+if (Test-Path $legacyArticle) {
+  $item = Get-Item $legacyArticle -Force
+  if ($item.LinkType) { [System.IO.Directory]::Delete($legacyArticle) }
+  else { Remove-Item $legacyArticle -Force -Recurse }
+  Write-Host "Removed renamed legacy skill: $legacyArticle"
+}
