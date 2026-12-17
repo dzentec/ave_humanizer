@@ -1,0 +1,12 @@
+[submodule "repos/humanizer"]
+	path = repos/humanizer
+	url = https://github.com/blader/humanizer.git
+[submodule "repos/humanizer-de"]
+	path = repos/humanizer-de
+	url = https://github.com/F-DK/humanizer-de.git
+[submodule "repos/humanizer-fr"]
+	path = repos/humanizer-fr
+	url = https://github.com/ferr079/humanizer-fr.git
+[submodule "repos/humanizer-skill"]
+	path = repos/humanizer-skill
+	url = https://github.com/Aboudjem/humanizer-skill.git
