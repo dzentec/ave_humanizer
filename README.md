@@ -5,9 +5,9 @@
 </picture>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/languages-EN%20%C2%B7%20DE%20%C2%B7%20FR-0969DA?style=flat-square" alt="Languages EN DE FR">
+  <img src="https://img.shields.io/badge/languages-EN%20%C2%B7%20DE%20%C2%B7%20FR%20%C2%B7%20ES-0969DA?style=flat-square" alt="Languages EN DE FR ES">
   <img src="https://img.shields.io/badge/presets-proza%20%7C%20biztext-1A7F37?style=flat-square" alt="Presets proza and biztext">
-  <img src="https://img.shields.io/badge/skills-7%20global-7C3AED?style=flat-square" alt="7 Global Skills">
+  <img src="https://img.shields.io/badge/skills-9%20global-7C3AED?style=flat-square" alt="9 Global Skills">
   <img src="https://img.shields.io/badge/media-AVIF%20%C2%B7%20WEBP%20%C2%B7%20PNG%20%C2%B7%20SVG-D97706?style=flat-square" alt="Media formats">
   <img src="https://img.shields.io/badge/runtime-Node.js%20%2B%20Python%203.10%2B-24292F?style=flat-square" alt="Node.js and Python 3.10+">
 </p>
@@ -106,6 +106,8 @@ git submodule update --init --recursive
 | `/humanizer-en2de-biztext` | Перевод и полировка в DE (гайд/рассылка) | `scannable` + `humanizer_audit.py --mode locker` | `output/<name>.de.md` |
 | `/humanizer-en2fr-proza` | Перевод и полировка в FR (статья/блог) | `tight` + `humanizer-fr` | `output/<name>.fr.md` |
 | `/humanizer-en2fr-biztext` | Перевод и полировка в FR (гайд/рассылка) | `scannable` + `humanizer-fr` | `output/<name>.fr.md` |
+| `/humanizer-en2es-proza` | Перевод и полировка в ES (статья/блог) | `tight` + `humanizar-es/scripts/check.py` | `output/<name>.es.md` |
+| `/humanizer-en2es-biztext` | Перевод и полировка в ES (гайд/рассылка) | `scannable` + `humanizar-es/scripts/check.py` | `output/<name>.es.md` |
 | `/article-translate` | Сквозной пайплайн `EN → EN → DE & FR` + графика | `--preset tight\|scannable` | `output/<name>.{en,de,fr}.md` |
 
 > Если вход — уже готовая EN-статья (`output/<name>.en.md` или опубликованная статья с URL / из `ave_web`), английский текст не переписывается повторно.
@@ -127,6 +129,12 @@ python repos/humanizer-de/scripts/humanizer_audit.py --file output/<name>.de.md 
 ```
 
 3. **Français (`humanizer-fr`):** проверка калек (`adresser`, `supporter`, `digital`), конструкций `pas X mais Y`, регистра `vous` и типографики (`« … »`, пробелы перед `:`, `;`, `?`, `!`).
+
+4. **Español (`ervin-mo/humanizar-es`, Вариант А без локальной 4B-модели):**
+
+```bash
+python repos/humanizar-es/scripts/check.py output/<name>.es.md --list
+```
 
 ---
 
@@ -158,8 +166,8 @@ ave_humanizer/
 ├── setup-global-skills.ps1       # Установка 7 скиллов в ~/.gemini/config/skills/
 ├── input/                        # Сырые входные черновики
 ├── output/                       # Готовые переводы и локализованные ассеты
-├── .agents/skills/               # 7 пользовательских скиллов (источник правды)
-└── repos/                        # Git-сабмодули движков (humanizer, -de, -fr, -skill)
+├── .agents/skills/               # 9 пользовательских скиллов (источник правды)
+└── repos/                        # Git-сабмодули движков (humanizer, -de, -fr, -es, -skill)
 ```
 
 Полная спецификация правил и анти-ИИ инвариантов описана в [AGENT-GUIDE.md](AGENT-GUIDE.md) и [humanizer-context.md](humanizer-context.md).

@@ -10,3 +10,6 @@
 [submodule "repos/humanizer-skill"]
 	path = repos/humanizer-skill
 	url = https://github.com/Aboudjem/humanizer-skill.git
+[submodule "repos/humanizar-es"]
+	path = repos/humanizar-es
+	url = https://github.com/ervin-mo/humanizar-es.git

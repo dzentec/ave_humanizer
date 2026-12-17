@@ -10,6 +10,8 @@ $Skills = @(
   "humanizer-en-proza",
   "humanizer-en2de-biztext",
   "humanizer-en2de-proza",
+  "humanizer-en2es-biztext",
+  "humanizer-en2es-proza",
   "humanizer-en2fr-biztext",
   "humanizer-en2fr-proza"
 )

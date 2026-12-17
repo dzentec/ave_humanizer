@@ -44,7 +44,8 @@
     ├── humanizer-skill/          # Aboudjem/humanizer-skill (основной EN-движок + Node CLI)
     ├── humanizer/                # blader/humanizer v5.0.0 (вторичный EN-справочник)
     ├── humanizer-de/             # Правила DE + scripts/humanizer_audit.py
-    └── humanizer-fr/             # Правила FR (типографика, кальки, анти-ИИ паттерны)
+    ├── humanizer-fr/             # Правила FR (типографика, кальки, анти-ИИ паттерны)
+    └── humanizar-es/             # Правила ES + scripts/check.py, scripts/join.py
 ```
 
 ---
@@ -59,6 +60,8 @@
 | `humanizer-en2de-biztext` | Перевод и полировка в DE в стиле `biztext` (со структурированными списками) | `scannable` + `humanizer_audit.py --mode locker` (или `sachlich`) | `output/<name>.de.md` |
 | `humanizer-en2fr-proza` | Перевод и полировка в FR в стиле `proza` | `tight` + `humanizer-fr` | `output/<name>.fr.md` |
 | `humanizer-en2fr-biztext` | Перевод и полировка в FR в стиле `biztext` | `scannable` + `humanizer-fr` | `output/<name>.fr.md` |
+| `humanizer-en2es-proza` | Перевод и полировка в ES в стиле `proza` | `tight` + `humanizar-es/scripts/check.py` | `output/<name>.es.md` |
+| `humanizer-en2es-biztext` | Перевод и полировка в ES в стиле `biztext` (со структурированными списками) | `scannable` + `humanizar-es/scripts/check.py` | `output/<name>.es.md` |
 | `article-translate` | Полный сквозной пайплайн `EN → EN → DE & FR` (+ URL, + локализация графики) | `--preset tight` или `--preset scannable` | `output/<name>.{en,de,fr}.md` + `output/assets/` |
 
 ### Правило определения `<name>` и входа для переводческих скиллов
@@ -115,6 +118,14 @@ python "<ENGINE_ROOT>/repos/humanizer-de/scripts/humanizer_audit.py" --file "<ta
 ### Для французского (`FR`)
 1. Прочитай `<ENGINE_ROOT>/repos/humanizer-fr/SKILL.md`.
 2. Проверь текст на типовые антипаттерны: кальки (`adresser`, `supporter`, `digital` вместо `numérique`, `faire du sens`), избыточные связки (`en effet`, `par ailleurs`, `de plus`, `ainsi`), конструкции `pas X mais Y`, декоративный жир и типографику (`« … »`, неразрывный/тонкий пробел перед `:`, `;`, `?`, `!`, sentence-case заголовки). Регистр по умолчанию — `vous`.
+
+### Для испанского (`ES`)
+1. Прочитай `<ENGINE_ROOT>/repos/humanizar-es/SKILL.md` и `references/evidence.md`.
+2. Проверь сохранность концептов, цифр, цитат, испанских диакритик (`á/é/í/ó/ú/ñ`) и отсутствие срывов в английский:
+```bash
+python "<ENGINE_ROOT>/repos/humanizar-es/scripts/check.py" "<target_es_md>" --list
+```
+(И при полировке: `python "<ENGINE_ROOT>/repos/humanizar-es/scripts/check.py" "<draft_es_md>" "<target_es_md>"`.) Регистр по умолчанию для B2B — `usted`.
 
 ---
 
