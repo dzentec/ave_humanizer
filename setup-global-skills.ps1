@@ -23,14 +23,19 @@ New-Item -ItemType Directory -Path $GlobalSkillsDir -Force | Out-Null
 
 foreach ($skill in $Skills) {
   $target = Join-Path $ProjectRoot ".agents\skills\$skill"
-  $link = Join-Path $GlobalSkillsDir $skill
+  $dest = Join-Path $GlobalSkillsDir $skill
 
-  if (Test-Path $link) {
-    Remove-Item $link -Force -Recurse
+  if (Test-Path $dest) {
+    $item = Get-Item $dest -Force
+    if ($item.LinkType) {
+      [System.IO.Directory]::Delete($dest)
+    } else {
+      Remove-Item $dest -Force -Recurse
+    }
   }
 
-  New-Item -ItemType Junction -Path $link -Target $target | Out-Null
-  Write-Host "Linked $link -> $target"
+  Copy-Item -Path $target -Destination $dest -Recurse -Force
+  Write-Host "Installed $dest (copied from $target)"
 }
 
 if ($RemoveOldHumanizer) {

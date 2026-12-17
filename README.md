@@ -39,7 +39,7 @@ cd ave_humanizer
 pip install pillow beautifulsoup4
 ```
 
-Регистрация 7 глобальных скиллов для Antigravity (Windows NTFS-junction в `~/.gemini/config/skills/`):
+Регистрация 7 глобальных скиллов для Antigravity (копирование в `~/.gemini/config/skills/`):
 
 ```powershell
 .\setup-global-skills.ps1

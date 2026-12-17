@@ -15,7 +15,7 @@
 - Если в текущем workspace существует папка `repos/humanizer-skill` (или `repos/humanizer-de`, `repos/humanizer-fr` согласно конкретному скиллу), используй `<ENGINE_ROOT> = .`
 - Иначе используй `<ENGINE_ROOT> = D:\Tasks\My\Humanizer`
 
-> При переносе репозитория в `D:\Tasks\My\Humanizer` пользователь запускает `setup-global-skills.ps1`, который создаёт NTFS-junction ссылки в `C:\Users\User\.gemini\config\skills\` на 7 скиллов из `<ENGINE_ROOT>/.agents/skills/`. Редактировать скиллы и конфиг нужно только в `<ENGINE_ROOT>`, не создавая копий внутри сторонних проектов.
+> При переносе репозитория в `D:\Tasks\My\Humanizer` (и после правок в скиллах) пользователь запускает `setup-global-skills.ps1`, который копирует 7 скиллов из `<ENGINE_ROOT>/.agents/skills/` в `C:\Users\User\.gemini\config\skills\` (реальные папки, т.к. сканер скиллов Antigravity на Windows не индексирует NTFS-junction ссылки). Редактировать скиллы и конфиг нужно только в `<ENGINE_ROOT>`, не создавая правок внутри сторонних проектов.
 
 ---
 
