@@ -163,3 +163,9 @@ ave_humanizer/
 ```
 
 Полная спецификация правил и анти-ИИ инвариантов описана в [AGENT-GUIDE.md](AGENT-GUIDE.md) и [humanizer-context.md](humanizer-context.md).
+
+---
+
+## Возможные расширения
+
+- **Русский язык (`RU`) для статей и художественной прозы:** подключение [ilyautov/humanizer-ru](https://github.com/ilyautov/humanizer-ru) как сабмодуля в `repos/humanizer-ru` (67 признаков, 21 жёсткий запрет, Python-сканер, сверка фактов, калибровка под голос автора и отдельный дискурсный слой `N` для беллетристики) с добавлением скиллов `humanizer-ru-*` / `humanizer-en2ru-*`.
